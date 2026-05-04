@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visi & Misi Calon Ketua OSIS - SMP YAS Sindangkerta</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+
+    /* Hiasan garis atas */
+    .top-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #f59e0b, #3b82f6, #10b981, #8b5cf6, #ef4444);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    header {
+      background: linear-gradient(160deg, #0c2d4b, #1e3a5f);
+      color: white;
+      text-align: center;
+      padding: 45px 20px 40px;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "🏫✨";
+      font-size: 140px;
+      position: absolute;
+      left: -30px;
+      bottom: -40px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "⭐🎓";
+      font-size: 110px;
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    header .subtitle {
+      font-size: 1.1rem;
+      margin-top: 12px;
+      background: rgba(255,215,0,0.2);
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      font-weight: 500;
+    }
+
+    header .candidate {
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fcd34d;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* Tombol navigasi */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 35px;
+    }
+
+    button {
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      color: #1e3a5f;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+    }
+
+    button:hover {
+      background: #2563eb;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Card utama */
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+      transition: 0.2s;
+      border-left: 8px solid #f59e0b;
+    }
+
+    .content {
+      display: none;
+    }
+
+    .content.active {
+      display: block;
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      color: #0c2d4b;
+      font-size: 1.9rem;
+      border-left: 5px solid #f59e0b;
+      padding-left: 18px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      margin: 28px 0 12px 0;
+      color: #1e4a76;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3::before {
+      content: "📖";
+      font-size: 1.4rem;
+    }
+
+    .visi-text {
+      background: #fef3c7;
+      padding: 16px 20px;
+      border-radius: 20px;
+      margin: 10px 0;
+      font-weight: 600;
+      color: #92400e;
+      font-size: 1.1rem;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .misi-block {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      transition: 0.1s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .misi-block strong {
+      color: #b45309;
+      font-size: 1.05rem;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .misi-block .label {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    hr {
+      margin: 20px 0;
+      border: 1px dashed #cbd5e1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: #475569;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      button {
+        padding: 6px 14px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<header>
+  <h1>🎯 Visi & Misi Calon Ketua OSIS</h1>
+  <div class="subtitle">SMP YAS Sindangkerta | Berprestasi, Berkarakter, Bersatu</div>
+  <div class="candidate">M. Fajar R | Raisya F. Z</div>
+</header>
+
+<div class="container">
+  <div class="buttons">
+    <button onclick="showSet('set1')">📌 Paket 1</button>
+    <button onclick="showSet('set2')">🎨 Paket 2</button>
+    <button onclick="showSet('set3')">⚡ Paket 3</button>
+    <button onclick="showSet('set4')">🤝 Paket 4</button>
+    <button onclick="showSet('set5')">💻 Paket 5</button>
+  </div>
+
+  <!-- PAKET 1 (VISI MISI TETAP, PENJELASAN DIPERJELAS) -->
+  <div id="set1" class="card content active">
+    <h2>📌 Visi</h2>
+    <div class="visi-text">Mewujudkan OSIS yang aktif, inklusif, dan bertanggung jawab sebagai wadah aspirasi serta pengembangan potensi seluruh siswa.</div>
+    <h3>Penjelasan Visi (Untuk SMP YAS Sindangkerta)</h3>
+    <p>Visi ini ingin membuat OSIS benar-benar hidup di lingkungan <strong>SMP YAS Sindangkerta</strong>. OSIS tidak hanya sibuk saat ada acara besar, tetapi setiap hari menjadi tempat curhat dan menyuarakan ide dari seluruh siswa. Kami ingin semua kelas, dari 7 sampai 9, merasa dilibatkan, tidak ada rasa canggung atau takut menyampaikan pendapat karena OSIS adalah keluarga kedua di sekolah.</p>
+    
+    <h3>📋 Misi & Penjelasan</h3>
+    <div class="misi-block"><strong>✅ Misi 1:</strong> Meningkatkan komunikasi OSIS dan siswa.<br><span class="label">Penjelasan di YAS:</span> Akan dibuat "Pojok Aspirasi YAS" berupa kotak saran fisik di mading dan formulir Google. Setiap 2 minggu sekali diadakan forum santai bersama perwakilan kelas agar suara siswa langsung didengar dan ditindaklanjuti.</div>
+    <div class="misi-block"><strong>✅ Misi 2:</strong> Mendorong partisipasi aktif siswa.<br><span class="label">Penjelasan di YAS:</span> Setiap kegiatan OSIS wajib merekrut panitia dari berbagai kelas dan angkatan. Contoh: saat class meeting atau pentas seni, siswa non-OSIS bisa jadi koordinator lomba, sehingga semua punya rasa memiliki.</div>
+    <div class="misi-block"><strong>✅ Misi 3:</strong> Menanamkan sikap disiplin dan tanggung jawab.<br><span class="label">Penjelasan di YAS:</span> Pengurus OSIS akan menjadi contoh dengan datang tepat waktu, memakai seragam rapi, dan menyelesaikan tugas tepat jadwal. Program "Disiplin Dimulai dari OSIS" diharapkan menular ke seluruh siswa YAS.</div>
+    <div class="misi-block"><strong>✅ Misi 4:</strong> Mengembangkan jiwa kepemimpinan siswa.<br><span class="label">Penjelasan di YAS:</span> Mengadakan pelatihan kepemimpinan dasar (leadership training) untuk ketua kelas dan pengurus ekskul. Setiap kegiatan besar akan dipimpin oleh siswa yang berbeda-beda agar semua punya kesempatan belajar memimpin.</div>
+    <div class="misi-block"><strong>✅ Misi 5:</strong> Menjaga lingkungan sekolah yang nyaman.<br><span class="label">Penjelasan di YAS:</span> Kerja bakti Jumat bersama, lomba kebersihan antar kelas, dan program "Jumat Sedekah Sampah" untuk mengurangi plastik di lingkungan SMP YAS. OSIS juga akan bekerja sama dengan petugas kebersihan agar sekolah tetap asri.</div>
+  </div>
+
+  <!-- PAKET 2 -->
+  <div id="set2" class="card content">
+    <h2>🎨 Visi</h2>
+    <div class="visi-text">Menciptakan OSIS yang kreatif, inovatif, dan mampu menjadi motor penggerak kegiatan positif di sekolah.</div>
+    <h3>Penjelasan Visi (Untuk SMP YAS Sindangkerta)</h3>
+    <p><strong>SMP YAS Sindangkerta</strong> memiliki banyak siswa berbakat di bidang seni, olahraga, dan teknologi. Visi ini mendorong OSIS untuk menjadi penggerak utama, melahirkan kegiatan-kegiatan segar yang tidak membosankan, seperti lomba kreasi, pentas seni modern, serta kompetisi inovasi sederhana yang membuat sekolah selalu bergairah.</p>
+    <h3>📋 Misi & Penjelasan</h3>
+    <div class="misi-block"><strong>✅ Misi 1:</strong> Mengembangkan kegiatan seni dan budaya.<br><span class="label">Penjelasan di YAS:</span> Menggelar "YAS Art Week" setiap semester, berisi lomba menyanyi, tari tradisional, modern dance, serta pameran lukisan siswa dari hasil karya seni rupa.</div>
+    <div class="misi-block"><strong>✅ Misi 2:</strong> Mendorong inovasi dalam program kerja.<br><span class="label">Penjelasan di YAS:</span> Membuka "Ide Box Inovasi" bagi seluruh siswa. Ide terbaik akan diwujudkan menjadi program OSIS, misalnya bazar kreatif, lomba konten TikTok edukasi, atau kompetisi desain poster digital.</div>
+    <div class="misi-block"><strong>✅ Misi 3:</strong> Mengaktifkan kegiatan sekolah.<br><span class="label">Penjelasan di YAS:</span> Membuat kalender kegiatan yang padat tapi seru: YAS Fun Day, kompetisi olahraga antar kelas, dan nonton film inspiratif bersama, agar tidak ada hari yang sepi tanpa semangat kebersamaan.</div>
+    <div class="misi-block"><strong>✅ Misi 4:</strong> Mendukung bakat dan minat siswa.<br><span class="label">Penjelasan di YAS:</span> Bekerja sama dengan guru dan alumni untuk memberikan workshop singkat (public speaking, desain grafis, atau olahraga futsal) serta memberikan ruang bagi siswa berprestasi untuk tampil di acara sekolah.</div>
+    <div class="misi-block"><strong>✅ Misi 5:</strong> Meningkatkan rasa percaya diri siswa.<br><span class="label">Penjelasan di YAS:</span> Mengajak siswa yang pemalu untuk menjadi MC kecil, pembaca puisi, atau koordinator lomba. Setiap keberanian akan diapresiasi dengan piagam dan tepuk tangan, membangun mental juara.</div>
+  </div>
+
+  <!-- PAKET 3 -->
+  <div id="set3" class="card content">
+    <h2>⚡ Visi</h2>
+    <div class="visi-text">Mewujudkan OSIS yang disiplin, tegas, dan berintegritas.</div>
+    <h3>Penjelasan Visi (Untuk SMP YAS Sindangkerta)</h3>
+    <p>Visi ini menekankan bahwa kedisiplinan adalah fondasi kesuksesan. <strong>SMP YAS Sindangkerta</strong> butuh OSIS yang menjadi teladan nyata dalam hal ketertiban, kejujuran, dan konsistensi. OSIS yang tegas tidak berarti galak, tetapi berani mengingatkan dengan cara baik dan memberi contoh terlebih dahulu.</p>
+    <h3>📋 Misi & Penjelasan</h3>
+    <div class="misi-block"><strong>✅ Misi 1:</strong> Menjadi contoh kedisiplinan.<br><span class="label">Penjelasan di YAS:</span> Seluruh pengurus OSIS wajib datang 5 menit lebih awal, menggunakan atribut lengkap, dan mematuhi tata tertib sekolah. Pelanggaran kecil dari pengurus akan ditindak tegas secara internal.</div>
+    <div class="misi-block"><strong>✅ Misi 2:</strong> Menumbuhkan rasa tanggung jawab siswa.<br><span class="label">Penjelasan di YAS:</span> Setiap siswa yang menjadi panitia kegiatan harus membuat laporan pertanggungjawaban yang sederhana. Ada sistem evaluasi agar semua belajar bertanggung jawab atas tugasnya.</div>
+    <div class="misi-block"><strong>✅ Misi 3:</strong> Mendukung tata tertib sekolah.<br><span class="label">Penjelasan di YAS:</span> Membantu guru piket dalam mengingatkan siswa yang terlambat atau tidak memakai ikat pinggang. Bukan menghukum, tetapi mengajak dengan pendekatan persuasif.</div>
+    <div class="misi-block"><strong>✅ Misi 4:</strong> Membentuk karakter positif.<br><span class="label">Penjelasan di YAS:</span> Mengadakan kajian singkat setiap pagi Jumat tentang kejujuran, sopan santun, dan pentingnya tanggung jawab, dengan metode yang menyenangkan (role play atau cerita inspiratif).</div>
+    <div class="misi-block"><strong>✅ Misi 5:</strong> Menciptakan budaya tertib.<br><span class="label">Penjelasan di YAS:</span> Membuat mading "Wajah Tertib" yang menampilkan kelas dengan kerapian terbaik setiap minggunya, serta memberikan reward kecil untuk kelas paling disiplin.</div>
+  </div>
+
+  <!-- PAKET 4 -->
+  <div id="set4" class="card content">
+    <h2>🤝 Visi</h2>
+    <div class="visi-text">Membangun OSIS yang peduli, solid, dan menjunjung tinggi kebersamaan.</div>
+    <h3>Penjelasan Visi (Untuk SMP YAS Sindangkerta)</h3>
+    <p>Visi ini lahir dari keinginan mempererat tali persaudaraan antar siswa <strong>SMP YAS Sindangkerta</strong>. Sekolah bukan hanya tempat belajar, tetapi juga tempat berbagi dan saling dukung. OSIS akan menjadi perekat, menghapus sekat antar kelas dan geng, sehingga semua siswa merasa menjadi bagian dari keluarga besar YAS.</p>
+    <h3>📋 Misi & Penjelasan</h3>
+    <div class="misi-block"><strong>✅ Misi 1:</strong> Mempererat hubungan antar siswa.<br><span class="label">Penjelasan di YAS:</span> Mengadakan "YAS Gathering" yang mencampur siswa dari berbagai kelas dalam satu tim outbond. Ada juga program "Teman Sebangku" dimana siswa saling bertukar cerita dan membantu kesulitan belajar.</div>
+    <div class="misi-block"><strong>✅ Misi 2:</strong> Menumbuhkan empati sosial.<br><span class="label">Penjelasan di YAS:</span> Bakti sosial rutin: mengumpulkan donasi untuk teman yang sedang sakit, berbagi sembako untuk warga sekitar sekolah, dan kunjungan ke panti asuhan sebagai bentuk kepedulian.</div>
+    <div class="misi-block"><strong>✅ Misi 3:</strong> Menghilangkan sekat antar kelas.<br><span class="label">Penjelasan di YAS:</span> Setiap kegiatan OSIS wajib melibatkan perwakilan dari setiap kelas secara bergantian. Tidak ada dominasi kelas tertentu, sehingga semua angkatan merasa diperhatikan.</div>
+    <div class="misi-block"><strong>✅ Misi 4:</strong> Menjaga rasa persatuan.<br><span class="label">Penjelasan di YAS:</span> Mengadakan lomba yel-yel kebangsaan, peringatan hari besar nasional, dan nonton film perjuangan bersama untuk menumbuhkan rasa cinta tanah air dan persatuan di lingkungan YAS.</div>
+    <div class="misi-block"><strong>✅ Misi 5:</strong> Menciptakan suasana harmonis.<br><span class="label">Penjelasan di YAS:</span> OSIS membentuk tim mediator yang netral jika terjadi konflik antar siswa. Tim ini akan menjembatani dialog secara kekeluargaan sehingga masalah selesai tanpa permusuhan.</div>
+  </div>
+
+  <!-- PAKET 5 -->
+  <div id="set5" class="card content">
+    <h2>💡 Visi</h2>
+    <div class="visi-text">Mewujudkan OSIS yang modern, transparan, dan adaptif terhadap perkembangan zaman.</div>
+    <h3>Penjelasan Visi (Untuk SMP YAS Sindangkerta)</h3>
+    <p>Zaman berubah, OSIS juga harus melek digital. Visi ini ingin membawa <strong>SMP YAS Sindangkerta</strong> menjadi sekolah dengan organisasi siswa yang modern: semua informasi transparan, laporan keuangan jelas, dan kegiatan yang relevan dengan gaya hidup siswa masa kini, seperti konten kreator, esport, dan penggunaan media sosial secara positif.</p>
+    <h3>📋 Misi & Penjelasan</h3>
+    <div class="misi-block"><strong>✅ Misi 1:</strong> Memanfaatkan teknologi digital.<br><span class="label">Penjelasan di YAS:</span> Membuat akun Instagram dan TikTok resmi OSIS untuk menginformasikan jadwal kegiatan, prestasi, serta menerima saran melalui DM. Setiap pengumuman juga akan dibagikan ke grup kelas.</div>
+    <div class="misi-block"><strong>✅ Misi 2:</strong> Meningkatkan transparansi program.<br><span class="label">Penjelasan di YAS:</span> Laporan pemasukan dan penggunaan dana OSIS diunggah di Google Drive yang bisa diakses semua siswa serta ditempel di mading transparansi. Tidak ada dana yang tidak jelas.</div>
+    <div class="misi-block"><strong>✅ Misi 3:</strong> Menyesuaikan kegiatan dengan zaman.<br><span class="label">Penjelasan di YAS:</span> Menyelenggarakan lomba mobile legend secara sehat dan fair, lomba desain poster digital, serta podcast siswa yang membahas isu remaja dengan cara seru dan edukatif.</div>
+    <div class="misi-block"><strong>✅ Misi 4:</strong> Meningkatkan efisiensi kerja OSIS.<br><span class="label">Penjelasan di YAS:</span> Semua proposal dan laporan kegiatan dibuat menggunakan Google Forms dan dokumen digital. Rapat koordinasi juga bisa dilakukan secara hybrid (tatap muka + online) untuk efisiensi waktu.</div>
+    <div class="misi-block"><strong>✅ Misi 5:</strong> Membangun citra OSIS positif.<br><span class="label">Penjelasan di YAS:</span> Membuat konten keseharian OSIS yang inspiratif, misalnya "Behind The Scene kegiatan", wawancara dengan siswa berprestasi, serta campaign anti-bullying melalui media sosial agar OSIS dipercaya dan dicintai siswa.</div>
+  </div>
+
+  <footer>
+    🌟 Pilihlah dengan hati, karena calon ketua OSIS adalah wajah masa depan kita bersama di SMP YAS Sindangkerta 🌟
+  </footer>
+</div>
+
+<script>
+  function showSet(id) {
+    const contents = document.querySelectorAll('.content');
+    contents.forEach(c => c.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
